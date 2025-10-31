@@ -1,0 +1,146 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
+
+  /* 📸 imagem de fundo */
+  background-image: 
+    linear-gradient(to bottom, rgba(255, 228, 196, 0.6), rgba(255, 228, 196, 0.1)), 
+    url('img2.jpg'); /* coloque o nome da sua imagem aqui */
+  
+  background-size: cover;       /* cobre toda a tela */
+  background-position: center;  /* centraliza a imagem */
+  background-attachment: fixed; /* faz o fundo “parar” enquanto a página rola */
+
+  /* 🌫️ adiciona efeito de blur no início */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px); /* compatibilidade com Safari */
+
+  /* 🔮 degrade suave do topo até o final */
+  background-repeat: no-repeat;
+}
+
+
+h1 {
+  font-size: 70px;
+  font-family: 'Arial', sans-serif;
+  border: 1px solid black;
+  padding: 50px;
+  margin: 45px;
+  box-sizing: border-box;
+}
+
+.lista {
+  display: flex;
+  gap: 1em;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.item {
+  width: 250px;
+  height: 450px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.item img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+  overflow: hidden;
+}
+
+.lista .item p {
+  color: aliceblue;
+  width: 80%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: 0.6s ease;
+  opacity: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Efeito ao passar o mouse */
+.item:hover img {
+  transform: scale(1.01);
+  filter: brightness(85%);
+  opacity: 98%;
+  border-radius: 10px;
+  transition: 1s;
+}
+
+.item:hover p {
+  opacity: 1;
+}
+.lista:hover .item:not(:hover){
+    filter: blur(1px);
+}
+
+fieldset {
+  border: none;
+  background-color: rgba(0, 0, 0, 0.2); /* leve transparência escura */
+  backdrop-filter: blur(3px); /* deixa o fundo do texto mais legível */
+  color: black; /* garante texto preto dentro do fieldset */
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+/* texto dos parágrafos */
+p {
+  color: black;
+}
+
+/* legenda do questionário */
+legend {
+  color: black;
+  font-weight: bold;
+}
+
+/* títulos das perguntas */
+fieldset h2 {
+  color: black;
+  font-weight: bold;
+}
+
+/* opções (bolinhas e quadradinhos) */
+input[type="radio"],
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent; /* sem fundo branco */
+  border: 2px solid black;       /* contorno preto */
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* radios redondos */
+input[type="radio"] {
+  border-radius: 50%;
+}
+
+/* checkboxes quadrados */
+input[type="checkbox"] {
+  border-radius: 4px;
+}
+
+/* quando selecionado */
+input[type="radio"]:checked,
+input[type="checkbox"]:checked {
+  background-color: black; /* preenchimento preto */
+}
+button {
+  background-color: rgb(255, 89, 89);
+
+}
